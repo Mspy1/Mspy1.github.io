@@ -296,6 +296,8 @@ div.svc:hover .svc-name{color:inherit}
 
 </style>
 <link rel="stylesheet" href="/assets/liquid-background.css">
+<link rel="stylesheet" href="/assets/workbench.css">
+<script src="/assets/workbench.js" defer></script>
 </head>
 <body>
 <div class="liquid-bg" aria-hidden="true">
@@ -341,6 +343,7 @@ div.svc:hover .svc-name{color:inherit}
 <main id="top">
   <section class="hero" id="hero">
     <div class="wrap">
+      <div class="workbench-copy">
       <p class="eyebrow reveal" data-i18n="hero_eyebrow">Mspy1 · Mods, tools & the web</p>
       <h1 class="display" id="heroTitle" data-i18n="hero_title">Game mods, scripts and the web.</h1>
       <p class="lead reveal d2" data-i18n="hero_lead">I tinker with Android/Linux tuning, small Windows scripts, and the web — mostly Shell, Batch and HTML.</p>
@@ -348,6 +351,22 @@ div.svc:hover .svc-name{color:inherit}
         <a class="btn primary" href="#work" data-i18n="cta_work">See my work</a>
         <a class="btn link" href="#cv-request" data-i18n="cta_cv">Request my CV</a>
         <a class="btn link" href="#contact" data-i18n="cta_contact">Get in touch</a>
+      </div>
+      </div>
+      <div class="workbench" data-workbench>
+        <div class="workbench-platform">
+          <div class="workbench-board">
+            <svg class="workbench-traces" viewBox="0 0 440 320" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 58h72l35 35h115l35-35h183M0 120h65l38 38h215l35-38h87M0 217h74l48-48h160l44 44h114M0 260h84l38-38h149l54 54h115M35 0v44l58 58v218M400 0v45l-59 59v216M151 0v320M294 0v320"/>
+              <path class="workbench-signal" d="M0 120h65l38 38h215l35-38h87M0 260h84l38-38h149l54 54h115"/>
+            </svg>
+            <span class="workbench-id" aria-hidden="true">MSPY1 / REV.01</span>
+            <a class="workbench-chip" href="#work"><small>01 / SHELL</small>KTweak</a>
+            <a class="workbench-chip" href="#lab"><small>02 / CI</small>Lab</a>
+            <a class="workbench-chip" href="/games/"><small>03 / PLAY</small>Games</a>
+            <a class="workbench-chip workbench-secret" href="/findows/" title="Findows"><small>04 / AUX</small>Findows</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>

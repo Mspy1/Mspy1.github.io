@@ -1,0 +1,99 @@
+/* The HTML links are the scene; perspective only changes their presentation. */
+#hero {
+  background: radial-gradient(ellipse at 78% 45%, #123c3c 0%, #0b1720 47%, #080e16 85%);
+  color: #f3fbff;
+}
+#hero > .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 5vw, 5rem);
+}
+#hero .display { color: #f3fbff; }
+#hero .lead { color: #b9d0db; }
+#hero .eyebrow, #hero .btn.link { color: #7ef1d8; }
+@media (min-width: 761px) {
+  #hero .workbench-copy { text-align: left; }
+  #hero .display, #hero .lead { margin-inline: 0; }
+  #hero .actions { justify-content: flex-start; }
+  #hero .display::after { left: min(120px, 30%); }
+}
+.workbench { min-width: 0; padding: 2.5rem 0; perspective: 1100px; }
+.workbench-platform {
+  padding: 0 1rem;
+  transform: rotateX(var(--bench-x, 24deg)) rotateY(var(--bench-y, -17deg)) translateY(var(--bench-lift, 0px));
+  transform-style: preserve-3d;
+  transition: transform .42s cubic-bezier(.2,.65,.25,1);
+}
+.workbench-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 3.2rem 1.3rem 1.5rem;
+  border: 1px solid #46958d;
+  border-radius: 1.25rem;
+  background: repeating-linear-gradient(90deg, transparent 0 23px, #3fa08913 23px 24px), #102b32;
+  box-shadow: 0 8px 0 #0a1b24, 0 12px 0 #204843, 0 36px 50px #0009, 0 0 38px #00ffc323;
+  transform-style: preserve-3d;
+}
+.workbench-id {
+  position: absolute;
+  inset: 1rem auto auto 1.3rem;
+  color: #a3d5cd;
+  font: 700 .68rem/1.2 monospace;
+  letter-spacing: .16em;
+}
+.workbench-traces {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #3d9c8c;
+  opacity: .68;
+  pointer-events: none;
+}
+.workbench-signal {
+  stroke: #93ffdf;
+  stroke-width: 2;
+  stroke-dasharray: 18 140;
+  animation: workbench-scan 5s linear infinite;
+}
+@keyframes workbench-scan { to { stroke-dashoffset: -316; } }
+.workbench-chip {
+  display: grid;
+  align-content: center;
+  min-height: 5rem;
+  padding: .75rem;
+  border: 1px solid #53847f;
+  border-radius: .65rem;
+  background: #0c1c28;
+  box-shadow: 0 5px 0 #07151c;
+  color: #eafff9;
+  font-weight: 750;
+  text-decoration: none;
+  transform: translateZ(17px);
+  transition: transform .25s, border-color .25s;
+}
+.workbench-chip small { color: #86d9c6; font: .65rem/1.6 monospace; letter-spacing: .1em; }
+.workbench-chip:hover, .workbench-chip:focus-visible {
+  border-color: #8fffe0;
+  outline: 2px solid #8fffe0;
+  outline-offset: 3px;
+  transform: translateZ(30px);
+}
+.workbench-secret small { color: #ffd38a; }
+#work .card, #lab .card { transition: border-color .2s, box-shadow .2s; }
+#work .card:hover, #lab .card:hover { border-color: #4b9c90; box-shadow: 0 12px 32px #006c601c; }
+#work, #lab { border-block-start: 1px solid #3e95844d; }
+.games-spotlight .spotlight { border-color: #448a7c; }
+@media (max-width: 760px) {
+  #hero > .wrap { grid-template-columns: minmax(0, 1fr); }
+  .workbench { padding: .3rem .7rem 2rem; }
+  .workbench-platform { padding: 0; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workbench-platform, .workbench-chip { transition: none; transform: none; }
+  .workbench-signal { animation: none; }
+}
